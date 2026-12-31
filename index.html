@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://klaos.cz/">
 <meta property="og:url" content="https://klaos.cz/">
-<meta property="og:image" content="https://klaos.cz/img/jim-jerky-dsc08626.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "KLAOS studio", "url": "https://klaos.cz/", "description": "KLAOS studio: focení, video a AI obsah pro firmy a značky. Produktové fotky, reklamní videa, reels a obsah na sítě. AI výstupy vždy označujeme.", "image": "https://klaos.cz/img/jim-jerky-dsc08626.jpg", "areaServed": "CZ", "inLanguage": "cs", "email": "kamil@klaos.cz", "telephone": "+420733296923", "logo": "https://klaos.cz/favicon-512.png", "sameAs": ["https://www.instagram.com/klaos_studio/"]}</script>
+<meta property="og:image" content="https://klaos.cz/img/og-klaos.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "KLAOS studio", "url": "https://klaos.cz/", "description": "KLAOS studio: focení, video a AI obsah pro firmy a značky. Produktové fotky, reklamní videa, reels a obsah na sítě. AI výstupy vždy označujeme.", "image": "https://klaos.cz/img/og-klaos.jpg", "areaServed": "CZ", "inLanguage": "cs", "email": "kamil@klaos.cz", "telephone": "+420733296923", "logo": "https://klaos.cz/favicon-512.png", "sameAs": ["https://www.instagram.com/klaos_studio/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Služby", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Foto", "description": "Produkty, lifestyle a portréty."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Video", "description": "Reklamní videa a reels."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI obsah", "description": "Vizuály a videa i před výrobou."}}]}}</script>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,8 +148,12 @@ section{padding-block:clamp(4rem,9vw,7rem);border-top:1px solid var(--line)}
   .cases::-webkit-scrollbar{display:none}
   .case{scroll-snap-align:start}
 }
-.clients{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font:500 clamp(1.1rem,2vw,1.5rem)/1.3 var(--display);margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
-.clients span{white-space:nowrap}
+/* Loga klientů: vždy originál beze změn, jen na podkladu, na kterém ho značka sama používá */
+.clients{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.clients img{width:100%;height:clamp(110px,12vw,150px);object-fit:contain;padding:22px 28px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.clients .full{object-fit:cover;padding:0}
+.clients .dark{background:#000;border-color:#000}
+@media (max-width:760px){.clients{grid-template-columns:1fr 1fr;gap:12px}}
 /* Reference klienta */
 .quote{margin:clamp(3rem,7vw,5rem) 0 0;max-width:52rem;padding-left:clamp(1rem,3vw,2rem);border-left:2px solid var(--accent)}
 .quote p{margin:0;font:400 clamp(1.15rem,2.2vw,1.6rem)/1.5 var(--body);text-wrap:pretty}
@@ -273,6 +277,10 @@ fieldset.field{flex-direction:row}
 .chip span{display:inline-block;padding:.55rem .9rem;border:1.5px solid var(--line);border-radius:999px;font-size:15px}
 .chip input:checked + span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.hp{display:none}
+.note{margin-top:.9rem;font-size:14px;color:var(--muted)}
+.btn[disabled]{opacity:.55;cursor:default}
+.form-status a{color:inherit}
 .form-status{grid-column:1/-1;font-size:15px;color:var(--accent);min-height:1.4em}
 @media (max-width:860px){.contact,form{grid-column:1/-1}}
 @media (max-width:520px){form{grid-template-columns:1fr}}
@@ -452,7 +460,10 @@ dialog p{color:#ddd;font:400 13px/1.4 var(--mono);text-align:center;margin:.6rem
       </div>
 
       <div class="clients" aria-label="Klienti">
-        <span>Bergamoss</span><span>Voxel</span><span>JIM JERKY</span><span>Santa Maria</span>
+        <img src="img/loga/bergamoss.svg" alt="Bergamoss" width="435" height="84" loading="lazy">
+        <img class="full" src="img/loga/voxel.jpg" alt="Voxel &amp; Spol." width="904" height="904" loading="lazy">
+        <img class="dark" src="img/loga/jim-jerky.svg" alt="JIM JERKY" width="400" height="431" loading="lazy">
+        <img src="img/loga/santa-maria.svg" alt="Santa Maria" width="408" height="168" loading="lazy">
       </div>
 
       <blockquote class="quote">
@@ -564,11 +575,15 @@ dialog p{color:#ddd;font:400 13px/1.4 var(--mono);text-align:center;margin:.6rem
             <div><dt>Instagram</dt><dd class="social"><a href="https://www.instagram.com/klaos_studio/" target="_blank" rel="noopener">@klaos_studio</a></dd></div>
           </dl>
         </aside>
-        <form id="poptavka-form" novalidate>
-          <div class="field full"><label for="f-jmeno">Jméno <span class="req">*</span></label><input id="f-jmeno" name="firstName" autocomplete="given-name" required></div>
+        <form id="poptavka-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="bea79ded-32a4-4627-9573-262837a89b30">
+          <input type="hidden" name="from_name" value="Web klaos.cz">
+          <input type="hidden" name="subject" value="Poptávka z webu">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field full"><label for="f-jmeno">Jméno <span class="req">*</span></label><input id="f-jmeno" name="name" autocomplete="given-name" required></div>
           <div class="field full"><label for="f-email">E-mail <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="f-popis">Popis projektu <span class="req">*</span></label><textarea id="f-popis" name="popis" required></textarea></div>
-          <div class="full"><button class="btn" type="submit">Odeslat poptávku</button></div>
+          <div class="field full"><label for="f-popis">Popis projektu <span class="req">*</span></label><textarea id="f-popis" name="message" required></textarea></div>
+          <div class="full"><button class="btn" type="submit">Odeslat poptávku</button><p class="note">Údaje použijeme jen k <!--op--><a href="obchodni-podminky.html"><!--/op-->odpovědi na poptávku<!--op--></a><!--/op-->.</p></div>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>
@@ -626,18 +641,35 @@ dialog p{color:#ddd;font:400 13px/1.4 var(--mono);text-align:center;margin:.6rem
   lb.addEventListener('close',function(){lbv.pause()});
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
 
-  var f=document.getElementById('poptavka-form'),s=document.getElementById('form-status');
+  var f=document.getElementById('poptavka-form'),s=document.getElementById('form-status'),busy=false;
+  f.noValidate=true;
+  // Štítek oslovení z odkazu, např. klaos.cz/?ref=carla
+  function ref(){return (new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var miss=[].filter.call(f.querySelectorAll('[required]'),function(i){return !i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))});
     if(miss.length){s.textContent='Vyplňte prosím jméno, platný e-mail a popis projektu.';miss[0].focus();return;}
-    // Bez Wixu: poptávka se otevře jako předvyplněný e-mail na kamil@klaos.cz
-    var v=function(id){return document.getElementById(id).value.trim()};
-    var rows=[['Jméno',v('f-jmeno')],['E-mail',v('f-email')]]
-      .filter(function(r){return r[1]}).map(function(r){return r[0]+': '+r[1]});
-    var body=rows.join('\n')+'\n\n'+v('f-popis');
-    location.href='mailto:kamil@klaos.cz?subject='+encodeURIComponent('Poptávka z webu: '+v('f-jmeno'))+'&body='+encodeURIComponent(body);
-    s.textContent='Otevřeli jsme vám e-mail s vyplněnou poptávkou, stačí ho odeslat. Pokud se neotevřel, napište nám na kamil@klaos.cz.';
+    if(busy)return;
+    var v=function(id){return document.getElementById(id).value.trim()},btn=f.querySelector('[type=submit]');
+    var data={stranka:location.pathname};
+    new FormData(f).forEach(function(val,key){data[key]=val});
+    data.subject='Poptávka z webu: '+v('f-jmeno');
+    if(ref())data.osloveni=ref();
+    busy=btn.disabled=true;s.textContent='Odesíláme…';
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.ok?r.json():{}})
+      .then(function(r){
+        if(!r.success)throw 0;
+        f.reset();s.textContent='Díky, poptávka dorazila. Brzy se ozveme.';
+        try{umami.track('poptavka',{osloveni:ref()||'bez štítku'})}catch(e){}
+      })
+      .catch(function(){
+        // Text zůstává ve formuláři, náhradní cesta je předvyplněný e-mail
+        var a=document.createElement('a');a.textContent='kamil@klaos.cz';
+        a.href='mailto:kamil@klaos.cz?subject='+encodeURIComponent(data.subject)+'&body='+encodeURIComponent('Jméno: '+v('f-jmeno')+'\nE-mail: '+v('f-email')+'\n\n'+v('f-popis'));
+        s.textContent='Odeslat se to nepodařilo. Pošlete nám prosím poptávku na ';s.append(a,'.');
+      })
+      .then(function(){busy=btn.disabled=false});
   });
 })();
 </script>
