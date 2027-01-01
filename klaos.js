@@ -4,7 +4,7 @@
 
   // Štítek oslovení z odkazu, např. klaos.cz/?ref=carla; přenáší se mezi stránkami webu
   var ref=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
-  if(ref)$$('a[href^="index.html"],a[href^="prace.html"],a[href^="./"]').forEach(function(a){
+  if(ref)$$('a[href^="index.html"],a[href^="prace.html"],a[href="jim-jerky.html"],a[href^="./"]').forEach(function(a){
     var p=a.getAttribute('href').split('#');a.setAttribute('href',p[0]+'?ref='+ref+(p[1]?'#'+p[1]:''));
   });
 
